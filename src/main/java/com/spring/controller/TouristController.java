@@ -14,22 +14,21 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.spring.entity.TouristData;
-import com.spring.exception.TouristDataError;
-import com.spring.service.ITourist;
+import com.spring.service.TouristService;
 
 
 @RestController
-public class Controller {
+public class TouristController {
 	
 	@Autowired
-    private ITourist service;
+    private TouristService service;
 	
-	@PostMapping("/Tourist_Reg")
+	@PostMapping("/tourists")
 	public ResponseEntity<String> registration(@RequestBody TouristData data){
 		String sucess=service.registration(data);	
 		return new ResponseEntity<String>(sucess,HttpStatus.CREATED);
 	}
-	@GetMapping("/findTourist/{id}")
+	@GetMapping("/tourists/{id}")
 	public ResponseEntity<?> fetchTourist(@PathVariable("id") Integer Id){
 		
 		
@@ -38,33 +37,33 @@ public class Controller {
 		
 	}
 	
-	@GetMapping("/Tourist_List")
+	@GetMapping("/tourists")
 	public ResponseEntity<List<TouristData>> list(){
 		List<TouristData> lis=service.fetchAllTourists();
 		return new ResponseEntity<List<TouristData>>(lis,HttpStatus.OK);
 	}
 	
-	@PutMapping("/update_Tourist")
-	public ResponseEntity<String> updateTourist(@RequestBody TouristData data){
-		
+	@PutMapping("/{id}")
+	public ResponseEntity<String> updateTourist(@PathVariable("id") Integer id,@RequestBody TouristData data){
+		         data.setId(id);
 			String success=service.updateTourist(data);
-			return new ResponseEntity<String>(success,HttpStatus.ACCEPTED);
+			return new ResponseEntity<String>(success,HttpStatus.OK);
 		
 	}
 	
-	@PatchMapping("/update_Budget")
-	public ResponseEntity<String> updateBudget(@RequestParam("id")Integer id,@RequestParam("cost")Double budget){
+	@PatchMapping("/{id}/budget")
+	public ResponseEntity<String> updateBudget(@PathVariable("id")Integer id,@RequestParam("cost")Double budget){
 		
 			String success=service.updateTouristBudget(id, budget);
-			return new ResponseEntity<String>(success,HttpStatus.CREATED);
+			return new ResponseEntity<String>(success,HttpStatus.OK);
 		
 	}
 	
-	@DeleteMapping("delete_Tourist/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<String> delete(@PathVariable("id")Integer id){
 		
 			String deleted=service.delete(id);
-			return new ResponseEntity<String>(deleted,HttpStatus.GONE);
+			return new ResponseEntity<String>(deleted,HttpStatus.NO_CONTENT);
 
 	}
 	

@@ -5,6 +5,6 @@ import org.springframework.stereotype.Repository;
 import com.spring.entity.TouristData;
 
 @Repository
-public interface ITouristRepo extends JpaRepository<TouristData, Integer> {
+public interface TouristRepository extends JpaRepository<TouristData, Integer> {
 
 }

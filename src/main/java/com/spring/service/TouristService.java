@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.spring.entity.TouristData;
 
-public interface ITourist {
+public interface TouristService {
 	
 	String registration(TouristData td);
     TouristData fetchTouristById(Integer id);

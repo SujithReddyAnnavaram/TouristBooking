@@ -16,7 +16,7 @@ public class GlobalExceptionalHandler {
 		ErrorDetails error=new ErrorDetails("NotFound",errorData.getMessage());
 		return new ResponseEntity<ErrorDetails>(error,HttpStatus.INTERNAL_SERVER_ERROR);
 	}
-	
+	@ExceptionHandler(Exception.class)
 	public ResponseEntity<String> except(Exception e){
 		return new ResponseEntity<String>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
 	}

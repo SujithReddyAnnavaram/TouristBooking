@@ -8,15 +8,16 @@ import org.springframework.stereotype.Service;
 
 import com.spring.entity.TouristData;
 import com.spring.exception.TouristDataError;
-import com.spring.rep.ITouristRepo;
+import com.spring.rep.TouristRepository;
+import com.spring.rep.TouristRepository;
 
 @Service
-public class MainLogic implements ITourist {
+public class TouristServiceImpl implements TouristService {
 	
-	private ITouristRepo repo;
+	private TouristRepository repo;
 	
 	@Autowired
-	public void setRepo(ITouristRepo rip) {
+	public void setRepo(TouristRepository rip) {
 		this.repo=rip;
 	}
 
